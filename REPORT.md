@@ -2,15 +2,35 @@
 
 Giữ đúng bốn mục dưới đây. Mỗi mục cần ít nhất 80 ký tự văn xuôi. Bảng, tiêu đề và dòng gợi ý không được tính. Thay các dấu `…` ở chỗ cần điền.
 
-Mã số: …
-Link fork GitHub: …
+Mã số: 2A202603037
+Link fork GitHub: https://github.com/AnPhuNguyen/K5-L2-DAY18-NguyenAnPhu-2A202603036-DomainGapAugmentation
 Nơi train và thiết bị (CPU/GPU): …
 
 ## 1. Dữ liệu và rà nhãn
 
 > Ghi số box giữ, chỉnh, thêm và xóa từ lệnh `labels`. Nêu lỗi gán nhãn và một trường hợp khó quyết định. Dẫn ít nhất hai tên ảnh.
 
-…
+- Kết quả từ lệnh `labels`:
+```
+test: 75 car, 15 person · so với gán sẵn: giữ nguyên 89, chỉnh 1, thêm 0, xóa 53
+train: 114 car, 3 person · so với gán sẵn: giữ nguyên 116, chỉnh 1, thêm 0, xóa 60
+```
+
+- Lỗi gán nhãn:
+    * Một số box annotate không vừa với 12 x 12 px
+    * Gán nhãn person cho cả người lái xe máy, đạp xe đạp
+    
+- Trường hợp khó quyết định: 
+    * r026: 2 box car liền nhau vì vị trí đó trong ảnh nhìn giống như xe xếp hàng dọc, tại vị trí lần lượt như sau 
+        + (200, 163) – (220, 177) px
+        + (209, 159) – (236, 175) px
+
+- Trích dẫn ít nhất 2 tên ảnh
+    * [r011.jpg](data\images\test_real\r011.jpg)
+    * [r026.jpg](data\images\test_real\r026.jpg)
+    * [r020.jpg](data\images\test_real\r020.jpg)
+    * [r014.jpg](data\images\test_real\r014.jpg)
+
 
 ## 2. Baseline và domain gap
 
